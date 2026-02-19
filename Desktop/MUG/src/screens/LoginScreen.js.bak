@@ -1,0 +1,379 @@
+import React, { useState } from 'react';
+import {
+  View,
+  Text,
+  TextInput,
+  TouchableOpacity,
+  StyleSheet,
+  KeyboardAvoidingView,
+  Platform,
+  ScrollView,
+  Switch,
+} from 'react-native';
+import { LinearGradient } from 'expo-linear-gradient';
+import { SafeAreaView } from 'react-native-safe-area-context';
+import { Info, Maximize2, RotateCcw } from 'lucide-react-native';
+import GlassCard from '../components/GlassCard';
+import { Slider } from '@react-native-community/slider';
+
+export default function LoginScreen({ navigation }) {
+  const [studentNo, setStudentNo] = useState('211001');
+  const [age, setAge] = useState(25);
+  const [gender, setGender] = useState('Erkek');
+  const [showInfo, setShowInfo] = useState(false);
+
+  const handleLogin = () => {
+    if (studentNo) {
+      navigation.navigate('MainMenu');
+    }
+  };
+
+  return (
+    <LinearGradient
+      colors={['#6A1B9A', '#1E88E5']}
+      style={styles.container}
+    >
+      <SafeAreaView style={styles.safeArea}>
+        <KeyboardAvoidingView
+          behavior={Platform.OS === 'ios' ? 'padding' : 'height'}
+          style={styles.keyboardView}
+        >
+          <ScrollView
+            contentContainerStyle={styles.scrollContent}
+            keyboardShouldPersistTaps="handled"
+          >
+            <View style={styles.content}>
+              {/* MODUM Logo */}
+              <Text style={styles.title}>MODUM</Text>
+
+              {/* Student No Input */}
+              <GlassCard style={styles.inputCard}>
+                <View style={styles.inputRow}>
+                  <Text style={styles.inputLabel}>Öğrenci No :</Text>
+                  <TextInput
+                    style={styles.input}
+                    value={studentNo}
+                    onChangeText={setStudentNo}
+                    keyboardType="numeric"
+                    placeholderTextColor="rgba(255, 255, 255, 0.6)"
+                  />
+                  <TouchableOpacity
+                    style={styles.infoButton}
+                    onPress={() => setShowInfo(!showInfo)}
+                  >
+                    <Info size={20} color="#FFFFFF" />
+                  </TouchableOpacity>
+                </View>
+              </GlassCard>
+
+              {/* Info Card */}
+              {showInfo && (
+                <GlassCard style={styles.infoCard}>
+                  <Text style={styles.infoIcon}>!</Text>
+                  <Text style={styles.infoText}>
+                    Bu, anonim olarak kullanacağınız bir uygulamadır. Bu sebepten dolayı biz öğrenci numaranızın son 3 hanesine ihtiyaç duymuyoruz. Öğrenci numarası sistemimizde aşağıda görüldüğü gibi düzenlenmektedir. Biz sizin sadece hangi bölümde olduğunuzu öğrenmek istiyoruz. Numaranızın son üç hanesi sizin kim olduğunuzu tanımlar.
+                  </Text>
+                  {/* Student Number Structure Visual */}
+                  <View style={styles.studentNoVisual}>
+                    <View style={styles.studentNoBox}>
+                      <Text style={styles.studentNoText}>16</Text>
+                      <Text style={styles.studentNoLabel}>Okula kayıt yılı</Text>
+                    </View>
+                    <View style={styles.studentNoBox}>
+                      <Text style={styles.studentNoText}>10</Text>
+                      <Text style={styles.studentNoLabel}>Fakülte</Text>
+                    </View>
+                    <View style={styles.studentNoBox}>
+                      <Text style={styles.studentNoText}>11</Text>
+                      <Text style={styles.studentNoLabel}>Bölüm</Text>
+                    </View>
+                    <View style={styles.studentNoBox}>
+                      <Text style={styles.studentNoText}>***</Text>
+                      <Text style={styles.studentNoLabel}>Öğrenci</Text>
+                    </View>
+                  </View>
+                </GlassCard>
+              )}
+
+              {/* Age Slider */}
+              <GlassCard style={styles.inputCard}>
+                <View style={styles.inputRow}>
+                  <Text style={styles.inputLabel}>Yaş :</Text>
+                  <View style={styles.sliderContainer}>
+                    <Slider
+                      style={styles.slider}
+                      minimumValue={18}
+                      maximumValue={100}
+                      value={age}
+                      onValueChange={setAge}
+                      minimumTrackTintColor="#FFFFFF"
+                      maximumTrackTintColor="rgba(255, 255, 255, 0.3)"
+                      thumbTintColor="#FFFFFF"
+                    />
+                    <Text style={styles.ageValue}>{age}</Text>
+                  </View>
+                </View>
+              </GlassCard>
+
+              {/* Gender Toggle */}
+              <GlassCard style={styles.inputCard}>
+                <View style={styles.inputRow}>
+                  <Text style={styles.inputLabel}>Cinsiyet :</Text>
+                  <View style={styles.genderContainer}>
+                    <TouchableOpacity
+                      style={[
+                        styles.genderOption,
+                        gender === 'Erkek' && styles.genderOptionActive,
+                      ]}
+                      onPress={() => setGender('Erkek')}
+                    >
+                      <Text style={styles.genderText}>Erkek</Text>
+                    </TouchableOpacity>
+                    <TouchableOpacity
+                      style={[
+                        styles.genderOption,
+                        gender === 'Kadın' && styles.genderOptionActive,
+                      ]}
+                      onPress={() => setGender('Kadın')}
+                    >
+                      <Text style={styles.genderText}>Kadın</Text>
+                    </TouchableOpacity>
+                  </View>
+                </View>
+              </GlassCard>
+
+              {/* KVKK Text */}
+              <View style={styles.kvkkContainer}>
+                <Text style={styles.kvkkText}>• KVKK</Text>
+              </View>
+
+              {/* Login Button */}
+              <TouchableOpacity
+                style={styles.loginButton}
+                onPress={handleLogin}
+              >
+                <LinearGradient
+                  colors={['#4ECDC4', '#6A1B9A']}
+                  style={styles.loginButtonGradient}
+                >
+                  <Text style={styles.loginButtonText}>GİRİŞ</Text>
+                </LinearGradient>
+              </TouchableOpacity>
+
+              {/* Footer */}
+              <View style={styles.footer}>
+                <Text style={styles.footerText}>Düzce Üniversitesi</Text>
+              </View>
+
+              {/* FABs */}
+              <View style={styles.fabContainer}>
+                <TouchableOpacity style={styles.fab}>
+                  <Maximize2 size={20} color="#000000" />
+                </TouchableOpacity>
+                <TouchableOpacity style={styles.fab}>
+                  <RotateCcw size={20} color="#000000" />
+                </TouchableOpacity>
+              </View>
+            </View>
+          </ScrollView>
+        </KeyboardAvoidingView>
+      </SafeAreaView>
+    </LinearGradient>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+  },
+  safeArea: {
+    flex: 1,
+  },
+  keyboardView: {
+    flex: 1,
+  },
+  scrollContent: {
+    flexGrow: 1,
+    justifyContent: 'center',
+    padding: 20,
+    paddingBottom: 100,
+  },
+  content: {
+    width: '100%',
+    alignItems: 'center',
+  },
+  title: {
+    fontSize: 48,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 40,
+    fontFamily: 'System',
+    letterSpacing: 2,
+  },
+  inputCard: {
+    width: '100%',
+    padding: 15,
+    marginBottom: 15,
+  },
+  inputRow: {
+    flexDirection: 'row',
+    alignItems: 'center',
+  },
+  inputLabel: {
+    fontSize: 16,
+    fontWeight: '600',
+    color: '#FFFFFF',
+    marginRight: 10,
+    fontFamily: 'System',
+  },
+  input: {
+    flex: 1,
+    fontSize: 16,
+    color: '#FFFFFF',
+    fontFamily: 'System',
+  },
+  infoButton: {
+    width: 30,
+    height: 30,
+    borderRadius: 15,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginLeft: 10,
+  },
+  infoCard: {
+    width: '100%',
+    padding: 20,
+    marginBottom: 15,
+  },
+  infoIcon: {
+    fontSize: 48,
+    color: '#FFFFFF',
+    textAlign: 'center',
+    marginBottom: 15,
+  },
+  infoText: {
+    fontSize: 14,
+    color: '#FFFFFF',
+    lineHeight: 20,
+    marginBottom: 20,
+    fontFamily: 'System',
+  },
+  studentNoVisual: {
+    flexDirection: 'row',
+    justifyContent: 'space-around',
+    flexWrap: 'wrap',
+  },
+  studentNoBox: {
+    alignItems: 'center',
+    margin: 10,
+  },
+  studentNoText: {
+    fontSize: 24,
+    fontWeight: 'bold',
+    color: '#FFFFFF',
+    marginBottom: 5,
+    fontFamily: 'System',
+  },
+  studentNoLabel: {
+    fontSize: 12,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontFamily: 'System',
+  },
+  sliderContainer: {
+    flex: 1,
+    flexDirection: 'row',
+    alignItems: 'center',
+    marginLeft: 10,
+  },
+  slider: {
+    flex: 1,
+    height: 40,
+  },
+  ageValue: {
+    fontSize: 16,
+    color: '#FFFFFF',
+    marginLeft: 10,
+    minWidth: 30,
+    fontFamily: 'System',
+  },
+  genderContainer: {
+    flexDirection: 'row',
+    flex: 1,
+    marginLeft: 10,
+    backgroundColor: 'rgba(255, 255, 255, 0.2)',
+    borderRadius: 20,
+    padding: 2,
+  },
+  genderOption: {
+    flex: 1,
+    paddingVertical: 8,
+    paddingHorizontal: 15,
+    borderRadius: 18,
+    alignItems: 'center',
+  },
+  genderOptionActive: {
+    backgroundColor: '#FFFFFF',
+  },
+  genderText: {
+    fontSize: 14,
+    color: '#FFFFFF',
+    fontFamily: 'System',
+  },
+  kvkkContainer: {
+    marginTop: 10,
+    marginBottom: 20,
+  },
+  kvkkText: {
+    fontSize: 14,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontFamily: 'System',
+  },
+  loginButton: {
+    width: '100%',
+    borderRadius: 12,
+    overflow: 'hidden',
+    marginBottom: 20,
+  },
+  loginButtonGradient: {
+    padding: 18,
+    alignItems: 'center',
+  },
+  loginButtonText: {
+    color: '#FFFFFF',
+    fontSize: 18,
+    fontWeight: 'bold',
+    fontFamily: 'System',
+  },
+  footer: {
+    marginTop: 20,
+  },
+  footerText: {
+    fontSize: 14,
+    color: 'rgba(255, 255, 255, 0.8)',
+    fontFamily: 'System',
+  },
+  fabContainer: {
+    position: 'absolute',
+    right: 20,
+    bottom: 100,
+    alignItems: 'center',
+  },
+  fab: {
+    width: 45,
+    height: 45,
+    borderRadius: 22.5,
+    backgroundColor: 'rgba(255, 255, 255, 0.9)',
+    alignItems: 'center',
+    justifyContent: 'center',
+    marginBottom: 10,
+    shadowColor: '#000',
+    shadowOffset: {
+      width: 0,
+      height: 2,
+    },
+    shadowOpacity: 0.25,
+    shadowRadius: 3.84,
+    elevation: 5,
+  },
+});
